@@ -70,7 +70,7 @@ const VolumeDialTicks = ({
       );
     }
     return <g>{ticks}</g>;
-  }, [maxAngle, maxValue, minAngle, minValue]);
+  }, [maxAngle, maxValue, minAngle, minValue, radius]);
 };
 
 export default VolumeDialTicks;

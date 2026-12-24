@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 
 // https://astro.build/config
@@ -14,9 +14,7 @@ export default defineConfig({
       logo: {
         src: "./src/assets/sliders-logo.png",
       },
-      social: {
-        github: "https://github.com/gertalot/sliders",
-      },
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/gertalot/sliders" }],
       tableOfContents: {
         minHeadingLevel: 2,
         maxHeadingLevel: 4,
@@ -31,17 +29,15 @@ export default defineConfig({
         },
         {
           label: "Reference",
-          autogenerate: {
-            directory: "reference",
-          },
+          items: [{ autogenerate: { directory: "reference" } }],
         },
       ],
       customCss: ["./src/custom.css"],
       components: {},
     }),
-    tailwind({
-      applyBaseStyles: false,
-    }),
     react(),
   ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

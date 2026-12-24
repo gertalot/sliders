@@ -32,7 +32,8 @@ The documentation can be found [here](https://gertalot.github.io/sliders/).
 
 ## Development
 
-Prerequisites: [Node.js](https://nodejs.org/en) 16 or later, and [yarn](https://yarnpkg.com/).
+Prerequisites: [Node.js](https://nodejs.org/en) satisfying `engines.node` in `package.json`, and
+[Yarn](https://yarnpkg.com/) 4.
 
 ```sh
 git clone https://github.com/gertalot/sliders.git

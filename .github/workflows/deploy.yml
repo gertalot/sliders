@@ -1,14 +1,10 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
-  # Using a different branch name? Replace `main` with your branch’s name
   push:
     branches: [main]
-  # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read
   pages: write
@@ -18,22 +14,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout your repository using git
-        uses: actions/checkout@v4
-
-      - name: Enable corepack
-        run: corepack enable
-
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .tool-versions
+      - name: Install Yarn
+        run: npm install --global @yarnpkg/cli-dist@4.18.1
       - name: Install dependencies
-        run: yarn install
-
+        run: yarn install --immutable
       - name: Build sliders and docs
         run: yarn build
-
-      - name: Install, build, and upload your site
-        uses: withastro/action@v3
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: packages/docs
+          path: packages/docs/dist
 
   deploy:
     needs: build
@@ -44,4 +38,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

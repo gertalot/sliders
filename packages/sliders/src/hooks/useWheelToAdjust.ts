@@ -6,7 +6,7 @@ import { isPointInRect } from "../utils/index.js";
  */
 interface UseWheelToAdjustProps {
   /** When the pointer is over this element, this hook will respond to dragging */
-  dragAreaRef: RefObject<Element>;
+  dragAreaRef: RefObject<Element | null>;
   /**
    * Determines quickly the resulting value changes in response to the user dragging
    * Higher sensitivity values result in smaller adjustments for the same dragging distance
@@ -34,7 +34,7 @@ interface UseWheelToAdjustResult {
  * such as sliders, or values that change in response to user input.
  *
  * @param {useWheelToAdjustProps} props
- * @param {RefObject<Element>} props.dragAreaRef a reference to the element that will be dragged
+ * @param {RefObject<Element | null>} props.dragAreaRef a reference to the element that will be dragged
  * @param {number} [props.sensitivity=100] the sensitivity of the mouse wheel; higher values mean slower changes
  *
  * @returns {UseWheelToAdjustResult} An object containing the current wheel speed and whether the mouse wheel

@@ -13,19 +13,19 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@gertalot/sliders": "^1.0.0",
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/react": "^3.6.2",
-    "@astrojs/starlight": "^0.29.0",
-    "@astrojs/starlight-tailwind": "^2.0.3",
-    "@astrojs/tailwind": "^5.1.2",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "astro": "^4.16.10",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sharp": "^0.32.5",
-    "tailwindcss": "^3.4.14",
-    "typescript": "^5.6.3"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/react": "^7.1.5",
+    "@astrojs/starlight": "^0.42.11",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@gertalot/sliders": "workspace:^",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3"
   }
 }

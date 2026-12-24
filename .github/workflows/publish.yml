@@ -11,18 +11,18 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: "20"
+          node-version-file: .tool-versions
           registry-url: "https://registry.npmjs.org"
+      - name: Install Yarn
+        run: npm install --global @yarnpkg/cli-dist@4.18.1
       - name: Install dependencies
-        run: yarn install
-      - name: Build
-        run: yarn build
-        working-directory: ./packages/sliders
+        run: yarn install --immutable
+      - name: Check library, package, Storybook and docs
+        run: yarn check
       - name: Publish
-        run: yarn publish
-        working-directory: ./packages/sliders
+        run: yarn workspace @gertalot/sliders npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

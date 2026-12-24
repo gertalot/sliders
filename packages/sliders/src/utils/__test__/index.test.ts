@@ -20,9 +20,8 @@ test("valueToAngle: [0, 2*pi] maps to [0, 360]", () => {
 const ORIGIN: Point2D = { x: 0, y: 0 };
 
 declare module "vitest" {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  interface Assertion<T = any> {
-    toBeCloseToPoint: (point: Point2D) => T;
+  interface Matchers<R, T> {
+    toBeCloseToPoint: (point: Point2D & T) => R;
   }
 }
 

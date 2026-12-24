@@ -7,9 +7,9 @@ import { type Point2D, isPointInRect } from "../utils/index.js";
  */
 interface UseDragToMoveProps {
   /** When the pointer is over this element, this hook will respond to dragging */
-  dragAreaRef: RefObject<Element>;
+  dragAreaRef: RefObject<Element | null>;
   /** a ref to the draggable element */
-  targetRef: RefObject<Element>;
+  targetRef: RefObject<Element | null>;
   /** true if dragging actions are only registered when the action started on the target element
    * @default true
    */
@@ -52,8 +52,8 @@ interface UseDragToMoveResult {
  * of these elements, dragging actions will be registered.
  *
  * @param {UseDragToMoveProps} props - the configuration options for this hook
- * @param {RefObject<Element>} props.dragAreaRef - this hook will register dragging actions that occur on this element.
- * @param {RefObject<Element>} props.targetRef - the target element, i.e. the element that the user is dragging
+ * @param {RefObject<Element | null>} props.dragAreaRef - this hook will register dragging actions that occur on this element.
+ * @param {RefObject<Element | null>} props.targetRef - the target element, i.e. the element that the user is dragging
  * @param {boolean} [props.shouldStartDragOnTarget=true] - true if dragging actions are only registered when the action
  * started on the target element
  * @returns {UseDragToMoveResult} Properties that indicate the current state of the hook, such as whether the user

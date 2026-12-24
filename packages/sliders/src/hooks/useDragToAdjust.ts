@@ -7,7 +7,7 @@ import { isPointInRect } from "../utils/index.js";
  */
 interface UseDragToAdjustProps {
   /** When the pointer is over this element, this hook will respond to dragging */
-  dragAreaRef: RefObject<Element>;
+  dragAreaRef: RefObject<Element | null>;
   /**
    * Determines quickly the resulting value changes in response to the user dragging
    * Higher sensitivity values result in smaller adjustments for the same dragging distance
@@ -49,7 +49,7 @@ interface UseDragToAdjustResult {
  * sliders, or values that change in response to user input.
  *
  * @param {UseDragToAdjustProps} props - the configuration options for this hook
- * @param {RefObject<Element>} props.dragAreaRef - when the pointer is over this element, this hook will respond to dragging
+ * @param {RefObject<Element | null>} props.dragAreaRef - when the pointer is over this element, this hook will respond to dragging
  * @param {number} [props.sensitivity=100] - determines quickly the resulting value changes in response to the user dragging
  * @param {boolean} [props.measureVerticalDragging=true] - determines if this hook responds to horizontal or vertical dragging actions
  * @param {number} [props.dragTouches=2] - the number of touches required to register as a dragging action

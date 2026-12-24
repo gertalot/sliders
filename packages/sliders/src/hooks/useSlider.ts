@@ -3,8 +3,8 @@ import { useWheelToAdjust } from "./useWheelToAdjust.js";
 import { useDragToMove } from "./useDragToMove.js";
 
 interface UseSliderProps {
-  targetRef: RefObject<Element>;
-  dragAreaRef: RefObject<Element>;
+  targetRef: RefObject<Element | null>;
+  dragAreaRef: RefObject<Element | null>;
   minValue?: number;
   maxValue?: number;
   initialValue?: number;
@@ -32,8 +32,8 @@ interface UseSliderResult {
  * or vertical dragging motions.
  *
  * @param {UseSliderProps} props
- * @param {RefObject<Element>} props.targetRef a reference to the element that will be dragged
- * @param {RefObject<Element>} props.dragAreaRef a reference to the element that will be dragged
+ * @param {RefObject<Element | null>} props.targetRef a reference to the element that will be dragged
+ * @param {RefObject<Element | null>} props.dragAreaRef a reference to the element that will be dragged
  * @param {number} [props.minValue=0] the minimum value that will be returned. Corresponds to the left- or topmost point
  * @param {number} [props.maxValue=1] the maximum value that will be returned. Corresponds to the right- or bottommost point
  * @param {number} [props.initialValue=0] set the initial value

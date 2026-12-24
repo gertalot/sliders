@@ -27,7 +27,6 @@ export default [
       "plugin:@typescript-eslint/eslint-recommended",
       "prettier",
       "plugin:prettier/recommended",
-      "plugin:react-hooks/recommended",
       "plugin:react/jsx-runtime",
     ),
   ),
@@ -49,7 +48,8 @@ export default [
   },
   {
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
       "@typescript-eslint/no-unused-vars": [
         "error",
         {
@@ -76,7 +76,8 @@ export default [
       "**/node_modules/**/*",
       "**/.storybook/",
       "**/storybook-static/",
-      "packages/sliders/dist/",
+      "**/dist/**",
+      "**/.astro/**",
       "packages/sliders/.husky/",
       "packages/sliders/.storybook",
     ],
@@ -87,11 +88,7 @@ export default [
   {
     files: ["packages/docs/**/*.{js,mjs,cjs,ts,jsx,tsx}"],
     rules: {
-      "@typescript-eslint/triple-slash-reference": [
-        {
-          path: "never",
-        },
-      ],
+      "@typescript-eslint/triple-slash-reference": ["error", { path: "always", types: "never" }],
     },
   },
 ];

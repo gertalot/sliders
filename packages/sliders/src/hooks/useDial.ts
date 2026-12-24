@@ -20,8 +20,8 @@ import {
  * angle.
  */
 type UseDialBaseProps = {
-  dragAreaRef: RefObject<Element>;
-  targetRef: RefObject<Element>;
+  dragAreaRef: RefObject<Element | null>;
+  targetRef: RefObject<Element | null>;
   origin?: Nullable<Point2D> | Nullable<() => Nullable<Point2D>>;
 };
 
@@ -175,8 +175,8 @@ const useUpdateOrigin = ({ dragAreaRef, origin }: InitializedProps): Point2D => 
  * or using the mouse wheel.
  *
  * @param {UseDialProps} props - the configuration options for this hook
- * @param {RefObject<Element>} props.dragAreaRef - this hook will register dragging actions that occur on this element.
- * @param {RefObject<Element>} props.targetRef - the target element, i.e. the element that the user is rotating
+ * @param {RefObject<Element | null>} props.dragAreaRef - this hook will register dragging actions that occur on this element.
+ * @param {RefObject<Element | null>} props.targetRef - the target element, i.e. the element that the user is rotating
  * @param {Point2D} [props.origin=null] - the center of rotation, relative to the dragArea bounding box. This can be an
  * `{x,y}` coordinate, or a function of no arguments that returns an `{x,y}` coordinate - which can be used to update
  * the origin when the size of the component changes, for example. If the origin is not provided, it will automatically
