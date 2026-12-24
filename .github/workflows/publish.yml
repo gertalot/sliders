@@ -22,7 +22,7 @@ jobs:
         run: yarn install --immutable
       - name: Check library, package, Storybook and docs
         run: yarn check
-      - name: Publish
-        run: yarn workspace @gertalot/sliders npm publish --access public
+      - name: Publish new versions
+        run: yarn workspace @gertalot/sliders npm publish --access public --tolerate-republish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

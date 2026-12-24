@@ -58,6 +58,11 @@ preview components that use the custom hooks.
 
 The custom hook sources are in `packages/sliders/src/hooks`. There are some [Storybook](https://storybook.js.org/) stories in `__docs__` directories next to the sources.
 
+### Package releases
+
+When a push to `main` changes files in `packages/sliders/`, GitHub Actions runs `yarn check`.
+If the checks pass, Yarn publishes the version in `packages/sliders/package.json` unless npm already has that version.
+
 ### Documentation
 
 The docs are built with Astro, using the Starlight theme. Run the docs locally with `yarn docs:dev`,
